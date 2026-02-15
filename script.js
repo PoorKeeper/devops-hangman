@@ -45,16 +45,7 @@ function switchTab(tabName) {
     event.target.classList.add('active');
 }
 
-// function loadWordBank() {
-//     const stored = localStorage.getItem('wordBank');
-//     if (stored) {
-//         wordBank = JSON.parse(stored);
-//     } else {
-//         wordBank = [...defaultWords];
-//         saveWordBank();
-//     }
-//     displayWordBank();
-// }
+
 function loadWordBank() {
     const stored = localStorage.getItem('devopsWords');
     if (stored) {
@@ -67,9 +58,6 @@ function loadWordBank() {
 }
 
 
-// function saveWordBank() {
-//     localStorage.setItem('devopsWords', JSON.stringify(wordBank));
-// }
 function saveWordBank() {
     localStorage.setItem('devopsWords', JSON.stringify(wordBank));
 }
@@ -118,8 +106,9 @@ function addWord() {
 
 function editWord(index) {
     const newWord = prompt('Edit word:', wordBank[index]);
-    if (newWord) {
-        wordBank.splice(index, 1);
+
+    if (newWord && newWord.trim() !== '') {
+        wordBank[index] = newWord.trim().toUpperCase();  
         saveWordBank();
         displayWordBank();
     }
