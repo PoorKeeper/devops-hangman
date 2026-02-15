@@ -45,8 +45,9 @@ function switchTab(tabName) {
     event.target.classList.add('active');
 }
 
+
 function loadWordBank() {
-    const stored = localStorage.getItem('wordBank');
+    const stored = localStorage.getItem('devopsWords');
     if (stored) {
         wordBank = JSON.parse(stored);
     } else {
@@ -56,9 +57,11 @@ function loadWordBank() {
     displayWordBank();
 }
 
+
 function saveWordBank() {
     localStorage.setItem('devopsWords', JSON.stringify(wordBank));
 }
+
 
 function displayWordBank() {
     const wordList = document.getElementById('wordList');
@@ -103,19 +106,28 @@ function addWord() {
 
 function editWord(index) {
     const newWord = prompt('Edit word:', wordBank[index]);
-    if (newWord) {
+
+    if (newWord && newWord.trim() !== '') {
+        wordBank[index] = newWord.trim().toUpperCase();  
+        saveWordBank();
+        displayWordBank();
+    }
+}
+
+// function deleteWord(index) {
+//     if (confirm('Are you sure you want to delete this word?')) {
+//         saveWordBank();
+//         displayWordBank();
+//     }
+// }
+function deleteWord(index) {
+    if (confirm('Are you sure you want to delete this word?')) {
         wordBank.splice(index, 1);
         saveWordBank();
         displayWordBank();
     }
 }
 
-function deleteWord(index) {
-    if (confirm('Are you sure you want to delete this word?')) {
-        saveWordBank();
-        displayWordBank();
-    }
-}
 
 function generateKeyboard() {
     const keyboard = document.getElementById('keyboard');
