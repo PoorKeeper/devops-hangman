@@ -94,9 +94,26 @@ function displayWordBank() {
     });
 }
 
+// function addWord() {
+//     const input = document.getElementById('newWord');
+//     const word = input.value.trim().toUpperCase();
+
+//     wordBank.push(word);
+//     input.value = '';
+//     saveWordBank();
+//     displayWordBank();
+// }
+
 function addWord() {
     const input = document.getElementById('newWord');
     const word = input.value.trim().toUpperCase();
+
+    const validPattern = /^[A-Z]+$/; 
+
+    if (!validPattern.test(word)) {
+        alert("Invalid input: Words must contain letters only (no numbers or special characters).");
+        return;
+    }
 
     wordBank.push(word);
     input.value = '';
